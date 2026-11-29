@@ -1291,6 +1291,12 @@
     "official_scrape_url": "https://boards.greenhouse.io/riskified"
   },
   {
+    "name": "Riverside",
+    "career_url": "https://careers.riverside.com/",
+    "category": "Core Tech / R&D",
+    "official_scrape_url": "https://www.comeet.com/jobs/riverside-fm/66.009"
+  },
+  {
     "name": "Rony Come",
     "career_url": "https://app.civi.co.il/promos/id=A3M56Q5WCH&src=1486",
     "category": "Core Tech / R&D"

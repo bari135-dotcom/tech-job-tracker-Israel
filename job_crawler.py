@@ -1215,8 +1215,12 @@ def batch_verify_jobs_with_ai(jobs_batch):
     student_clause = (
         "including Junior, Graduate, Student Developer, Intern, or Entry Level roles"
         if include_students else
-        "STRICTLY REJECT Student, Intern, Working Student, PhD, MSc/Master's or Postdoc positions; "
-        "full-time New Grad / Entry Level roles are fine"
+        "Reject Student, Intern, Working Student, PhD, MSc/Master's, and Postdoc positions. "
+        "Accept regular full-time new-grad and entry-level "
+        "roles under the same experience rule as other jobs. A required degree completion year or year "
+        "range (e.g. a degree already completed in 2025 or 2026) is not a student requirement and "
+        "is not a minimum number of years of work experience. Do not confuse a past internship or "
+        "student job listed as a bonus with enrollment required for this vacancy."
     )
 
     location_clause = (
@@ -1250,7 +1254,8 @@ def batch_verify_jobs_with_ai(jobs_batch):
         f"   - MUST match one of these target roles: {target_roles_str}.\n"
         f"   - STRICTLY REJECT these excluded roles: {excluded_roles_str}.\n\n"
         f"3. Experience Level {min_yoe}-{max_yoe} YOE (is_matching_yoe):\n"
-        f"   - MUST accept candidates within {min_yoe} to {max_yoe} years of experience ({student_clause}).\n"
+        f"   - Student and graduate eligibility: {student_clause}.\n"
+        f"   - MUST accept candidates within {min_yoe} to {max_yoe} years of experience.\n"
         f"   - Ranges whose MINIMUM is <= {max_yoe} (such as '1-3 years' or '2-3 years') ARE ALLOWED.\n"
         f"   - The ONLY number that matters is the MINIMUM years required. 'N+ years', 'at least N years', 'N-M years' and 'N or more years' all mean MINIMUM = N.\n"
         f"   - is_matching_yoe = true  if MINIMUM <= {max_yoe} (e.g. '{max_yoe}+ years' -> minimum {max_yoe} -> ALLOWED).\n"

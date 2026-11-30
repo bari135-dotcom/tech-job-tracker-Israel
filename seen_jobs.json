@@ -2648,5 +2648,335 @@
     "url": "https://www.riskified.com/careers/job-description/?gh_jid=8957965002",
     "experience": "4+ years of hands-on software engineering experience (meets the <= 4 years threshold condition)",
     "discovered_at": "2026-11-29T23:38:57.915221"
+  },
+  {
+    "company": "AppsFlyer",
+    "title": "Software Engineer",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Herzliya",
+    "url": "https://careers.appsflyer.com/jobs/position/8964692002?gh_jid=8964692002",
+    "experience": "3+ years of development experience",
+    "discovered_at": "2026-11-30T18:06:41.554655"
+  },
+  {
+    "company": "Cato Networks",
+    "title": "AI Security - Applied AI Researcher",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Tel Aviv",
+    "url": "https://www.catonetworks.com/careers/careers-post/4784152101?gh_jid=4784152101",
+    "experience": "Not explicitly stated, fits 0-4 YOE range requirements",
+    "discovered_at": "2026-11-30T18:07:01.684571"
+  },
+  {
+    "company": "Cato Networks",
+    "title": "Research Engineer (Cyber security)",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Tel Aviv District, Israel",
+    "url": "https://www.catonetworks.com/careers/careers-post/4812341101?gh_jid=4812341101",
+    "experience": "2-4 years of hands-on experience",
+    "discovered_at": "2026-11-30T18:07:03.068870"
+  },
+  {
+    "company": "commit",
+    "title": "Front End Developer READ MORE",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Israel",
+    "url": "https://www.comm-it.com/jobs/front-end-developer",
+    "experience": "3+ years in React and Angular (minimum 3 years, which is <= 4 YOE)",
+    "discovered_at": "2026-11-30T18:07:07.574533"
+  },
+  {
+    "company": "commit",
+    "title": "BSP Engineer READ MORE",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Israel",
+    "url": "https://www.comm-it.com/jobs/bsp-engineer",
+    "experience": "No explicit minimum years required stated in text, accepts general embedded developer profile.",
+    "discovered_at": "2026-11-30T18:07:09.008531"
+  },
+  {
+    "company": "Buyme",
+    "title": "Senior Native Mobile Developer (Android & iOS)",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Ramat Gan",
+    "url": "https://www.comeet.com/jobs/buyme/B2.008/senior-native-mobile-developer-android--ios/05.477",
+    "experience": "Senior level mobile developer role requiring production experience, but no explicit minimum years requirement stated.",
+    "discovered_at": "2026-11-30T18:07:09.008560"
+  },
+  {
+    "company": "Check Point",
+    "title": "AI Engineer – Next-Generation Cyber Security",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Tel Aviv-Yafo, Israel",
+    "url": "https://careers.checkpoint.com/jobs/4172809/ai-engineer-next-generation-cyber-security",
+    "experience": "3+ years of professional experience",
+    "discovered_at": "2026-11-30T18:07:13.531537"
+  },
+  {
+    "company": "Cyera",
+    "title": "MLOps Engineer",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Tel Aviv",
+    "url": "https://www.comeet.com/jobs/cyera/17.008/mlops-engineer/5E.47F",
+    "experience": "4+ years of experience in DevOps Engineering or Site Reliability",
+    "discovered_at": "2026-11-30T18:07:52.675519"
+  },
+  {
+    "company": "Fetcherr",
+    "title": "Data Scientist Engineer Engineering Tel Aviv Full-time Apply Now",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Tel Aviv",
+    "url": "https://www.fetcherr.io/careers/position-4f_57d-9d_50a",
+    "experience": "4+ years of experience required",
+    "discovered_at": "2026-11-30T18:07:54.165753"
+  },
+  {
+    "company": "Fetcherr",
+    "title": "Data Scientist Engineer Engineering Netanya Full-time Apply Now",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Netanya",
+    "url": "https://www.fetcherr.io/careers/position-4f_57d",
+    "experience": "4+ years of experience required",
+    "discovered_at": "2026-11-30T18:07:54.165769"
+  },
+  {
+    "company": "Fetcherr",
+    "title": "Data Engineer Engineering Tel Aviv Full-time Apply Now",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Tel Aviv",
+    "url": "https://www.fetcherr.io/careers/position-6d_473-9d_50a",
+    "experience": "4+ years of professional experience",
+    "discovered_at": "2026-11-30T18:07:55.474126"
+  },
+  {
+    "company": "Fetcherr",
+    "title": "Data Engineer Engineering Netanya Full-time Apply Now",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Netanya",
+    "url": "https://www.fetcherr.io/careers/position-6d_473",
+    "experience": "4+ years of professional experience",
+    "discovered_at": "2026-11-30T18:07:55.474148"
+  },
+  {
+    "company": "Global-e",
+    "title": "Delivery Solution Engineer Professional Services Israel, Petah Tikva",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Petah Tikva",
+    "url": "https://www.global-e.com/careers/26-861/",
+    "experience": "3+ years of experience in solutions engineering or related tech roles",
+    "discovered_at": "2026-11-30T18:08:04.664811"
+  },
+  {
+    "company": "HoneyBook",
+    "title": "Application Security Engineer ",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Tel Aviv",
+    "url": "https://jobs.ashbyhq.com/honeybook/51f60adf-2c76-40f7-a462-1f03d96911c8",
+    "experience": "3+ years of experience in Application Security, Product Security, or Secure Software Development",
+    "discovered_at": "2026-11-30T18:08:21.371208"
+  },
+  {
+    "company": "Logica-it",
+    "title": "דרוש/ה Data Engineer אנליזה ירושלים יו\"ש",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "ירושלים / Israel",
+    "url": "https://logica-it.com/jobs/21614/",
+    "experience": "לפחות שנתיים ניסיון בתפקיד Data Engineer (at least 2 years)",
+    "discovered_at": "2026-11-30T18:08:47.780978"
+  },
+  {
+    "company": "Logica-it",
+    "title": "SQL Developer תוכנה גוש דן",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "גוש דן / Israel",
+    "url": "https://logica-it.com/jobs/21575/",
+    "experience": "Entry level (mפתח/ת SQL בתחילת הדרך)",
+    "discovered_at": "2026-11-30T18:08:49.393344"
+  },
+  {
+    "company": "Logica-it",
+    "title": "ראש צוות אקטואריה – Data & AI AI גוש דן",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "גוש דן / ישראל",
+    "url": "https://logica-it.com/jobs/19382/",
+    "experience": "ניסיון של שנתיים לפחות בניהול צוותים או 3–5 שנים בהובלה טכנולוגית",
+    "discovered_at": "2026-11-30T18:08:51.233211"
+  },
+  {
+    "company": "MatchPointIT",
+    "title": ".NET / Java",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Israel",
+    "url": "https://matchpointit.com/net-java",
+    "experience": "Accepts 2-3 years of experience (matches 0-4 YOE range).",
+    "discovered_at": "2026-11-30T18:08:52.878014"
+  },
+  {
+    "company": "Mobileye",
+    "title": "Data Scientist",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Ramat Gan, Israel",
+    "url": "https://jobs.eu.lever.co/mobileye/babc54fb-939c-44a4-ba19-fa39b10d6831",
+    "experience": "2+ years of hands-on experience in machine learning",
+    "discovered_at": "2026-11-30T18:08:57.750650"
+  },
+  {
+    "company": "Nexxen",
+    "title": "Software Engineer",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Tel Aviv, Israel",
+    "url": "https://jobs.ashbyhq.com/nexxen/2dad7e83-3074-4034-8cf8-16770e0f2514",
+    "experience": "3–5 years of hands-on backend development experience",
+    "discovered_at": "2026-11-30T18:09:05.327685"
+  },
+  {
+    "company": "Papaya Gaming",
+    "title": "Senior Backend Engineer (Optimus Team) Tel-Aviv Tel-Aviv",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Tel Aviv",
+    "url": "https://www.papaya.com/careers/senior-backend-engineer-optimus-team",
+    "experience": "4+ years of hands-on experience designing and building complex server applications",
+    "discovered_at": "2026-11-30T18:09:12.738933"
+  },
+  {
+    "company": "Pango",
+    "title": "Business Data Analyst",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Petah Tikva, Israel",
+    "url": "https://www.comeet.com/jobs/pango/59.002/business-data-analyst/F6.57B",
+    "experience": "1-2 years of experience required",
+    "discovered_at": "2026-11-30T18:09:14.241349"
+  },
+  {
+    "company": "Riverside",
+    "title": "Junior Software Engineer",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Tel Aviv-Yafo",
+    "url": "https://www.comeet.com/jobs/riverside-fm/66.009/junior-software-engineer/9E.571",
+    "experience": "Junior level, targeted at 2025/2026 graduates (0-4 YOE range)",
+    "discovered_at": "2026-11-30T18:09:44.049773"
+  },
+  {
+    "company": "Synopsys Israel",
+    "title": "Senior Technical Applications Engineer - Power and Signal Integrity",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Ra’anana",
+    "url": "https://careers.synopsys.com/job/raanana/senior-technical-applications-engineer-power-and-signal-integrity/44408/101703888480",
+    "experience": "2+ years of experience in Power Integrity, Signal Integrity, or semiconductor applications engineering",
+    "discovered_at": "2026-11-30T18:09:54.527213"
+  },
+  {
+    "company": "Taboola",
+    "title": "Bid Ops Optimization Engineer (Maternity Leave Cover)",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Tel Aviv",
+    "url": "https://www.taboola.com/careers/job/8264354?gh_jid=8264354",
+    "experience": "4+ years in ad-tech, programmatic, publisher operations, solutions engineering or another technical, customer-facing role",
+    "discovered_at": "2026-11-30T18:09:54.527235"
+  },
+  {
+    "company": "upwind",
+    "title": "Full Stack Engineer Tel Aviv  ·  Full-time",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Tel Aviv",
+    "url": "https://www.upwind.io/careers/co/tel-aviv/8F.570/full-stack-engineer/all",
+    "experience": "Full Stack Engineer role, no minimum YOE specified.",
+    "discovered_at": "2026-11-30T18:10:06.457455"
+  },
+  {
+    "company": "upwind",
+    "title": "Senior Backend Software Engineer Tel Aviv  ·  Full-time",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Tel Aviv",
+    "url": "https://www.upwind.io/careers/co/tel-aviv/CB.472/senior-backend-software-engineer/all",
+    "experience": "Senior Backend Software Engineer, no strict minimum YOE stated in numbers.",
+    "discovered_at": "2026-11-30T18:10:06.457477"
+  },
+  {
+    "company": "WalkMe",
+    "title": "Digital Adoption Solutions Engineer",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Tel Aviv",
+    "url": "https://jobs.lever.co/walkme/d05889af-f0d2-4b61-8581-b88d0954f538",
+    "experience": "Relevant experience requested, no minimum 5+ years required.",
+    "discovered_at": "2026-11-30T18:10:22.275922"
+  },
+  {
+    "company": "Hemispheric",
+    "title": "Software Engineer - AI platform Engineer",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Tel Aviv",
+    "url": "https://job-boards.eu.greenhouse.io/hemispheric/jobs/4998305101",
+    "experience": "Experienced platform AI engineer, handles 0-4 years gracefully as no strict minimum years requirement above 4 is stated.",
+    "discovered_at": "2026-11-30T18:10:26.927320"
+  },
+  {
+    "company": "Qualcomm Israel",
+    "title": "Engineer Senior - RF Software team - Haifa",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Haifa, Israel",
+    "url": "https://careers.qualcomm.com/careers/job/446721741529",
+    "experience": "2+ to 4-6 years of experience",
+    "discovered_at": "2026-11-30T18:10:28.425950"
+  },
+  {
+    "company": "Oligo",
+    "title": "Forward Deployed Engineer",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Tel Aviv-Yafo",
+    "url": "https://www.comeet.com/jobs/oligosecurity/5A.00B/forward-deployed-engineer/03.F6B",
+    "experience": "No explicit minimum years of experience required, accepts equivalent hands-on engineering experience.",
+    "discovered_at": "2026-11-30T18:10:33.351143"
+  },
+  {
+    "company": "Onyx Security",
+    "title": "Applied AI Researcher",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Tel Aviv",
+    "url": "https://www.comeet.com/jobs/onyxsecurity/BA.005/applied-ai-researcher/8C.56A",
+    "experience": "3+ years of experience required (minimum 3 years)",
+    "discovered_at": "2026-11-30T18:10:33.351161"
+  },
+  {
+    "company": "enso",
+    "title": "R·04 · Full-time Tel Aviv · Remote-friendly Design Engineer Editorial, opinionated, hand-drawn meets precise. Read role & apply →",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Tel Aviv",
+    "url": "https://www.enso.bot/careers/design-engineer",
+    "experience": "No explicit minimum years required, hands-on role with modern stack",
+    "discovered_at": "2026-11-30T18:10:34.910925"
   }
 ]

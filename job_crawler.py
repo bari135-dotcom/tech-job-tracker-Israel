@@ -278,7 +278,8 @@ def build_candidate_title_regex(cfg):
         r"data scientist", r"data science", r"data analyst", r"algorithms?",
         r"computer vision", r"nlp\b", r"mlops", r"embedded", r"firmware",
         r"python", r"java\b", r"c\+\+", r"golang", r"react", r"node",
-        r"automation", r"tools developer", r"product engineer"
+        r"automation", r"tools developer", r"product engineer",
+        r"forward[\s\-]*deployed", r"fde"
     ]
 
     base_keywords.extend([r"graduate", r"grad\b"])
@@ -1212,6 +1213,13 @@ def batch_verify_jobs_with_ai(jobs_batch):
     excluded_roles_str = ", ".join(USER_CONFIG.get("excluded_roles", []))
     include_students = USER_CONFIG.get("include_student_and_graduate", True)
 
+    fde_clause = (
+        "   - Forward Deployed Engineer / FDE roles (engineers embedded with customers who write production code, "
+        "build integrations, AI agents or deployments) ARE target roles even though they are customer-facing; "
+        "do NOT treat them as Sales, Support, Operations or Customer Success.\n"
+        if any("forward deployed" in str(r).lower() for r in USER_CONFIG.get("target_roles", [])) else ""
+    )
+
     student_clause = (
         "including Junior, Graduate, Student Developer, Intern, or Entry Level roles"
         if include_students else
@@ -1252,7 +1260,8 @@ def batch_verify_jobs_with_ai(jobs_batch):
         "   - STRICTLY REJECT: Category lobbies, search results pages, recruitment agency general hubs, generic 'Send CV / Join Talent Pool' forms.\n\n"
         "2. Target Role Match (is_target_role):\n"
         f"   - MUST match one of these target roles: {target_roles_str}.\n"
-        f"   - STRICTLY REJECT these excluded roles: {excluded_roles_str}.\n\n"
+        f"   - STRICTLY REJECT these excluded roles: {excluded_roles_str}.\n"
+        f"{fde_clause}\n"
         f"3. Experience Level {min_yoe}-{max_yoe} YOE (is_matching_yoe):\n"
         f"   - Student and graduate eligibility: {student_clause}.\n"
         f"   - MUST accept candidates within {min_yoe} to {max_yoe} years of experience.\n"

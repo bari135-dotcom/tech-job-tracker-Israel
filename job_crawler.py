@@ -991,6 +991,62 @@ def extract_candidates_from_soup(soup, base_url, company_info):
     return found_candidates
 
 
+def scrape_deloitte_israel(company_info, index_url):
+    """Read full department pages instead of the seven-card public index."""
+    origin = "https://careers.deloitte.co.il"
+    departments = ("technology", "internal-services", "consulting", "audit-assurance", "tax")
+
+    def get_container(url):
+        response = requests.get(url, headers=HEADERS, timeout=15)
+        if response.status_code != 200:
+            raise ValueError(f"HTTP {response.status_code}")
+        if urlparse(response.url)[:3] != urlparse(url)[:3]:
+            raise ValueError("unexpected listing redirect")
+        soup = BeautifulSoup(response.text, "html.parser")
+        matches = soup.find_all(class_="positions-continer", attrs={"data-total": True})
+        if len(matches) != 1 or not re.fullmatch(r"[0-9]+", matches[0]["data-total"]):
+            raise ValueError("missing or invalid listing total")
+        return matches[0], int(matches[0]["data-total"])
+
+    stage = "index"
+    listings = {}
+    try:
+        _, expected_total = get_container(index_url)
+        for stage in departments:
+            url = f"{origin}/department/{stage}-en/?page=all"
+            container, expected = get_container(url)
+            rows = container.find_all(class_="position-row")
+            if len(rows) != expected:
+                raise ValueError(f"incomplete listings ({len(rows)}/{expected})")
+            urls = set()
+            for row in rows:
+                heading = row.find(class_="position-row-title")
+                link_box = row.find(class_="position-row-link")
+                link = link_box.find("a", href=True) if link_box else None
+                title = heading.get_text(" ", strip=True) if heading else ""
+                job_url = urljoin(url, link["href"]) if link else ""
+                if not title or not re.fullmatch(
+                    rf"{re.escape(origin)}/position/[a-z0-9]+(?:-[a-z0-9]+)+-en/", job_url
+                ):
+                    raise ValueError("malformed job card")
+                if job_url in urls or (job_url in listings and listings[job_url] != title):
+                    raise ValueError("duplicate or inconsistent job card")
+                urls.add(job_url)
+                listings[job_url] = title
+        stage = "index reconciliation"
+        if len(listings) != expected_total:
+            raise ValueError(f"incomplete listings ({len(listings)}/{expected_total} unique)")
+    except (ValueError, requests.exceptions.RequestException) as exc:
+        return company_info["name"], False, [], f"Deloitte listings ({stage}): {exc}", company_info
+
+    jobs = [
+        _ats_candidate(company_info, title, url, "Unspecified", "")
+        for url, title in listings.items()
+        if is_title_candidate(title, url)
+    ]
+    return company_info["name"], True, jobs, f"Deloitte listings: {len(listings)} verified", company_info
+
+
 def scrape_single_company(company_info):
     name = company_info["name"]
     url = (
@@ -1003,6 +1059,9 @@ def scrape_single_company(company_info):
         return name, False, [], "Missing career URL", company_info
     if "linkedin.com/in/" in url or "linkedin.com/company/" in url:
         return name, False, [], "LinkedIn profile/company page (direct outreach recommended)", company_info
+
+    if url == "https://careers.deloitte.co.il/he/positions-he/":
+        return scrape_deloitte_israel(company_info, url)
 
     # Try direct ATS JSON API first (Greenhouse, Lever, Ashby)
     ats_handled, ats_candidates = try_ats_api_scrape(company_info, url)
@@ -1038,7 +1097,8 @@ def scrape_spa_with_playwright(failed_list, companies_by_name):
 
     retryable = [
         f for f in failed_list
-        if "SPA" in f.get("reason", "") or "403" in f.get("reason", "")
+        if not f.get("reason", "").startswith("Deloitte listings (")
+        and ("SPA" in f.get("reason", "") or "403" in f.get("reason", ""))
     ]
     non_retryable = [f for f in failed_list if f not in retryable]
 

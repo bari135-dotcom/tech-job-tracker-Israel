@@ -1081,7 +1081,7 @@ def scrape_spa_with_playwright(failed_list, companies_by_name):
     return recovered_candidates, still_failed
 
 
-def extract_clean_text_from_soup(soup):
+def extract_clean_text_from_soup(soup, url=""):
     extracted_text = ""
     detected_loc = "Unspecified"
 
@@ -1107,6 +1107,19 @@ def extract_clean_text_from_soup(soup):
                         break
         except Exception:
             pass
+
+    # Upwind's JobPosting description can omit the visible Requirements section.
+    # Only use the body of this specific requisition, never the rest of the careers page.
+    parsed_url = urlparse(url)
+    if parsed_url.hostname in ("upwind.io", "www.upwind.io"):
+        match = re.match(r"^/careers/co/[^/]+/([A-Z0-9.]+)/[^/]+/all/?$", parsed_url.path, re.I)
+        if match:
+            position = soup.find(id=match.group(1))
+            body = position.select_one(".comeet-position-info") if position else None
+            if body:
+                visible_text = body.get_text(separator="\n", strip=True)
+                if len(visible_text) >= 200:
+                    extracted_text = visible_text[:6000]
 
     if detected_loc == "Unspecified":
         loc_candidates = []
@@ -1140,7 +1153,7 @@ def fetch_job_details(job):
         r = requests.get(url, headers=HEADERS, timeout=8)
         if r.status_code == 200:
             soup = BeautifulSoup(r.text, "html.parser")
-            extracted_text, detected_loc = extract_clean_text_from_soup(soup)
+            extracted_text, detected_loc = extract_clean_text_from_soup(soup, r.url)
     except Exception:
         pass
 
@@ -1176,7 +1189,7 @@ def fetch_missing_details_with_playwright(jobs_list):
                     page.goto(job["url"], wait_until="domcontentloaded", timeout=15000)
                     page.wait_for_timeout(2000)
                     soup = BeautifulSoup(page.content(), "html.parser")
-                    txt, loc = extract_clean_text_from_soup(soup)
+                    txt, loc = extract_clean_text_from_soup(soup, page.url)
                     if len(txt) > len(job.get("requirements_text", "")):
                         job["requirements_text"] = txt
                     if loc != "Unspecified":

@@ -3108,5 +3108,75 @@
     "url": "https://jobs.nvidia.com/careers/job/893399123288",
     "experience": "0-3 years of experience",
     "discovered_at": "2026-12-06T15:02:05.903198"
+  },
+  {
+    "company": "Cato Networks",
+    "title": "Data Scientist",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Tel Aviv",
+    "url": "https://www.catonetworks.com/careers/careers-post/5059624101?gh_jid=5059624101",
+    "experience": "Not explicitly specified, meets 0-4 YOE criteria",
+    "discovered_at": "2026-12-07T18:59:37.831961"
+  },
+  {
+    "company": "high lander",
+    "title": "Software Engineer",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Tel-Aviv",
+    "url": "https://www.highlander.io/software-engineer",
+    "experience": "Multi-level opening from junior to senior engineers, accepting 0-4 YOE",
+    "discovered_at": "2026-12-07T18:59:39.156237"
+  },
+  {
+    "company": "HoneyBook",
+    "title": "AI Security Engineer",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Tel Aviv",
+    "url": "https://jobs.ashbyhq.com/honeybook/11c2194c-ef0d-4565-9563-2ee381229f3f",
+    "experience": "3+ years of experience in Application Security, Product Security, or Secure Software Development",
+    "discovered_at": "2026-12-07T18:59:40.620872"
+  },
+  {
+    "company": "HoneyBook",
+    "title": "Agentic Application Security Engineer ",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Tel Aviv",
+    "url": "https://jobs.ashbyhq.com/honeybook/51f60adf-2c76-40f7-a462-1f03d96911c8",
+    "experience": "3+ years of experience in Application Security, Product Security, or Secure Software Development",
+    "discovered_at": "2026-12-07T18:59:40.620915"
+  },
+  {
+    "company": "Nvidia",
+    "title": "Software Engineer, NIC firmware",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Yokneam, Israel",
+    "url": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/Israel-Yokneam/Software-Engineer--NIC-firmware_JR2030599",
+    "experience": "3+ years of experience required",
+    "discovered_at": "2026-12-07T18:59:45.156584"
+  },
+  {
+    "company": "Nvidia",
+    "title": "Software Developer - Networking",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Yokneam, Israel",
+    "url": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/Israel-Yokneam/Software-Developer---Networking_JR2024804",
+    "experience": "4+ years of experience required",
+    "discovered_at": "2026-12-07T18:59:45.156602"
+  },
+  {
+    "company": "intel",
+    "title": "AI Algorithms & GPU Performance Engineer",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Petah Tikva, Israel",
+    "url": "https://intel.wd1.myworkdayjobs.com/en-US/External/job/Israel-Petah-Tikva/AI-Algorithms---GPU-Performance-Engineer_JR0289412?shared_id=NTA3OGJmNzQtNjNiOS00MWYyLWJlNDItYjdhMDAyM2I2OWVh&locations=1e4a4eb3adf101aaeda8a474bf818ecd&locations=1e4a4eb3adf101f41cd29774bf8184cd&locations=1e4a4eb3adf101cb242c9e74bf8189cd&locations=1e4a4eb3adf1013563ba9174bf817fcd&jobFamilyGroup=ace7a3d23b7e01a0544279031a0ec85c",
+    "experience": "3+ years of relevant experience in high-performance computing, AI, algorithms, or performance optimization.",
+    "discovered_at": "2026-12-07T18:59:55.482284"
   }
 ]

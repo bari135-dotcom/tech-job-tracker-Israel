@@ -810,6 +810,36 @@
     .history-list li { padding: 4px 0; border-bottom: 1px solid var(--border-subtle); }
     .history-list li span { color: var(--text-muted); display: inline-block; min-width: 44px; }
 
+    /* Multi-select */
+    .select-toggle-btn {
+      border: 1px solid var(--border-light); background: var(--bg-surface); padding: 6px 12px; border-radius: var(--radius-sm);
+      font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); cursor: pointer; white-space: nowrap;
+    }
+    .select-toggle-btn.active { background: var(--ig-blue); border-color: var(--ig-blue); color: #FFFFFF; }
+    .job-card { position: relative; }
+    .card-check {
+      position: absolute; top: 10px; left: 10px; width: 20px; height: 20px; cursor: pointer; accent-color: var(--ig-blue);
+    }
+    body.selecting .job-card { cursor: pointer; }
+    body.selecting .job-card .card-header { padding-left: 26px; }
+    .job-card.is-selected { border-color: var(--ig-blue); box-shadow: 0 0 0 2px var(--ig-blue); }
+    .jobs-table .cell-check { width: 36px; text-align: center; }
+    .jobs-table .cell-check input { width: 17px; height: 17px; cursor: pointer; accent-color: var(--ig-blue); }
+    .jobs-table tr.is-selected td { background: #EEF5FF; }
+    .bulk-bar {
+      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 900;
+      display: none; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center;
+      background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius-md);
+      box-shadow: 0 8px 28px rgba(0,0,0,0.14); padding: 10px 14px; max-width: calc(100vw - 32px);
+    }
+    body.selecting .bulk-bar { display: flex; }
+    body.selecting main { padding-bottom: 96px; }
+    body.selecting .toast.show { transform: translateX(-50%) translateY(-76px); }
+    .bulk-count { font-weight: 700; font-size: 0.9rem; white-space: nowrap; }
+    .bulk-link { background: none; border: none; color: var(--ig-blue); font-weight: 600; font-size: 0.85rem; cursor: pointer; padding: 4px; }
+    .bulk-link:disabled { color: var(--text-muted); cursor: default; }
+    .bulk-bar .btn:disabled { opacity: 0.5; cursor: default; }
+
     @media (max-width: 640px) {
       .header-actions .btn span { display: none; }
       .card-actions { flex-wrap: wrap; }
@@ -959,6 +989,8 @@
           <button class="view-btn active" data-view="cards" title="תצוגת כרטיסים">כרטיסים</button>
           <button class="view-btn" data-view="table" title="תצוגת טבלה">טבלה</button>
         </div>
+
+        <button id="selectToggle" class="select-toggle-btn" title="בחירה מרובה של משרות ושינוי סטטוס לכולן">בחירה מרובה</button>
       </div>
 
       <div class="tabs-row" id="tabsRow"></div>
@@ -1061,6 +1093,17 @@
     </div>
   </div>
 
+  <!-- Bulk status bar (multi-select mode) -->
+  <div id="bulkBar" class="bulk-bar" role="region" aria-label="פעולות על משרות שנבחרו">
+    <span id="bulkCount" class="bulk-count">0 נבחרו</span>
+    <button id="bulkSelectAll" class="bulk-link" type="button">בחר את כל המוצגות</button>
+    <button id="bulkClear" class="bulk-link" type="button">נקה בחירה</button>
+    <select id="bulkStatus" class="filter-select" aria-label="סטטוס יעד"></select>
+    <button id="bulkApply" class="btn btn-primary" type="button">העבר</button>
+    <button id="bulkUndo" class="bulk-link" type="button" style="display:none">בטל פעולה אחרונה</button>
+    <button id="bulkExit" class="bulk-link" type="button">סיום</button>
+  </div>
+
   <!-- Toast -->
   <div id="toast" class="toast"></div>
 
@@ -1107,6 +1150,10 @@
     let userStates = migrateStates(JSON.parse(safeGet('job_tracker_states') || '{}'));
     let privateReferrals = JSON.parse(safeGet('job_tracker_referrals') || '{}');
     let openJobHash = null;
+    let selectMode = false;
+    const selectedHashes = new Set();
+    let lastVisibleHashes = [];
+    let lastBulkUndo = null; // {hash: previous state or null} for the last bulk move
 
     const jobsGrid = document.getElementById('jobsGrid');
     const searchInput = document.getElementById('searchInput');
@@ -1285,6 +1332,12 @@
       const filtered = filteredJobs();
       document.querySelectorAll('.view-btn').forEach(b => b.classList.toggle('active', b.dataset.view === currentView));
 
+      // Selection only covers jobs on screen, so a bulk move never touches something hidden by a filter or tab.
+      const visible = new Set(filtered.map(job => computeHash(job.company, job.title, job.url)));
+      selectedHashes.forEach(h => { if (!visible.has(h)) selectedHashes.delete(h); });
+      lastVisibleHashes = [...visible];
+      updateBulkBar();
+
       if (filtered.length === 0) {
         jobsGrid.className = 'jobs-grid';
         jobsGrid.innerHTML = `
@@ -1300,14 +1353,16 @@
         jobsGrid.className = 'jobs-table-wrap';
         jobsGrid.innerHTML = `
           <table class="jobs-table">
-            <thead><tr><th>חברה</th><th>משרה</th><th>סטטוס</th><th>מי מגיש אותי / הערות</th><th>עודכן</th></tr></thead>
+            <thead><tr>${selectMode ? `<th class="cell-check"><input type="checkbox" id="checkAllRows" title="בחר הכול" ${selectedHashes.size === filtered.length ? 'checked' : ''}></th>` : ''}<th>חברה</th><th>משרה</th><th>סטטוס</th><th>מי מגיש אותי / הערות</th><th>עודכן</th></tr></thead>
             <tbody>
               ${filtered.map(job => {
                 const h = computeHash(job.company, job.title, job.url);
                 const s = getState(h);
                 const since = lastStatusChange(s);
                 const notes = [s.contacts, s.notes].filter(Boolean).join(' · ');
-                return `<tr onclick="openDetails('${h}')" class="${needsFollowup(s) ? 'row-followup' : ''}">
+                const sel = selectedHashes.has(h);
+                return `<tr data-hash="${h}" onclick="${selectMode ? `toggleSelect('${h}')` : `openDetails('${h}')`}" class="${needsFollowup(s) ? 'row-followup' : ''} ${sel ? 'is-selected' : ''}">
+                  ${selectMode ? `<td class="cell-check"><input type="checkbox" ${sel ? 'checked' : ''} onclick="event.stopPropagation(); toggleSelect('${h}')" aria-label="בחר משרה"></td>` : ''}
                   <td class="cell-company">${escapeHtml(job.company)}</td>
                   <td><a href="${escapeHtml(job.url)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">${escapeHtml(job.title)}</a></td>
                   <td>${statusSelect(h, s, 'status-select-sm')}${s.status === 'rejected' && s.reason ? `<div class="cell-sub">${escapeHtml(s.reason)}</div>` : ''}</td>
@@ -1317,6 +1372,11 @@
               }).join('')}
             </tbody>
           </table>`;
+        const checkAll = document.getElementById('checkAllRows');
+        if (checkAll) {
+          checkAll.indeterminate = selectedHashes.size > 0 && selectedHashes.size < filtered.length;
+          checkAll.addEventListener('change', () => checkAll.checked ? selectAllVisible() : clearSelection());
+        }
         return;
       }
 
@@ -1343,7 +1403,8 @@
         const personal = [s.contacts ? `מגיש: ${s.contacts}` : '', s.notes || ''].filter(Boolean).join(' · ');
 
         return `
-          <div class="job-card status-border-${color} ${s.status === 'rejected' ? 'is-dismissed' : ''}">
+          <div class="job-card status-border-${color} ${s.status === 'rejected' ? 'is-dismissed' : ''} ${selectedHashes.has(h) ? 'is-selected' : ''}" data-hash="${h}">
+            ${selectMode ? `<input type="checkbox" class="card-check" ${selectedHashes.has(h) ? 'checked' : ''} onclick="event.stopPropagation(); toggleSelect('${h}')" aria-label="בחר משרה">` : ''}
             <div>
               <div class="card-header">
                 <div class="company-row">
@@ -1414,6 +1475,81 @@
       saveUserStates();
       if (status === 'rejected') openDetails(h); // let the user pick a reason
     };
+
+    // ---- Multi-select / bulk status ----------------------------------------
+    const bulkStatus = document.getElementById('bulkStatus');
+    const bulkApply = document.getElementById('bulkApply');
+    const bulkUndo = document.getElementById('bulkUndo');
+    const selectToggle = document.getElementById('selectToggle');
+    bulkStatus.innerHTML = `<option value="">העבר לסטטוס…</option>` + STATUSES.map(st => `<option value="${st.id}">${st.label}</option>`).join('');
+
+    function updateBulkBar() {
+      const n = selectedHashes.size;
+      document.getElementById('bulkCount').textContent = n === 1 ? 'משרה אחת נבחרה' : `${n} משרות נבחרו`;
+      bulkApply.disabled = n === 0 || !bulkStatus.value;
+      document.getElementById('bulkClear').disabled = n === 0;
+      document.getElementById('bulkSelectAll').disabled = lastVisibleHashes.length === 0 || n === lastVisibleHashes.length;
+      bulkUndo.style.display = lastBulkUndo ? '' : 'none';
+    }
+
+    function setSelectMode(on) {
+      selectMode = on;
+      selectedHashes.clear();
+      document.body.classList.toggle('selecting', on);
+      selectToggle.classList.toggle('active', on);
+      selectToggle.textContent = on ? 'סיום בחירה' : 'בחירה מרובה';
+      renderJobs();
+    }
+
+    window.toggleSelect = function(h) {
+      if (selectedHashes.has(h)) selectedHashes.delete(h); else selectedHashes.add(h);
+      renderJobs();
+    };
+    function selectAllVisible() { lastVisibleHashes.forEach(h => selectedHashes.add(h)); renderJobs(); }
+    function clearSelection() { selectedHashes.clear(); renderJobs(); }
+
+    selectToggle.addEventListener('click', () => setSelectMode(!selectMode));
+    document.getElementById('bulkExit').addEventListener('click', () => setSelectMode(false));
+    document.getElementById('bulkSelectAll').addEventListener('click', selectAllVisible);
+    document.getElementById('bulkClear').addEventListener('click', clearSelection);
+    bulkStatus.addEventListener('change', updateBulkBar);
+
+    // In selection mode, a click anywhere on a card (except its links, buttons and menus) toggles it.
+    jobsGrid.addEventListener('click', (e) => {
+      if (!selectMode) return;
+      const card = e.target.closest('.job-card');
+      if (!card || e.target.closest('a, button, select, input, .personal-notes')) return;
+      toggleSelect(card.dataset.hash);
+    });
+
+    bulkApply.addEventListener('click', () => {
+      const status = bulkStatus.value;
+      if (!status || selectedHashes.size === 0) return;
+      const snapshot = {};
+      let changed = 0;
+      selectedHashes.forEach(h => {
+        snapshot[h] = userStates[h] ? JSON.parse(JSON.stringify(userStates[h])) : null;
+        if (applyStatus(h, status)) changed++;
+      });
+      lastBulkUndo = snapshot;
+      const total = selectedHashes.size;
+      selectedHashes.clear();
+      bulkStatus.value = '';
+      showToast(changed === total
+        ? `${changed} משרות הועברו ל: ${STATUS_BY_ID[status].label}`
+        : `${changed} משרות הועברו ל: ${STATUS_BY_ID[status].label} (${total - changed} כבר היו בסטטוס הזה)`);
+      saveUserStates();
+    });
+
+    bulkUndo.addEventListener('click', () => {
+      if (!lastBulkUndo) return;
+      Object.entries(lastBulkUndo).forEach(([h, prev]) => {
+        if (prev) userStates[h] = prev; else delete userStates[h];
+      });
+      lastBulkUndo = null;
+      showToast('הפעולה האחרונה בוטלה');
+      saveUserStates();
+    });
 
     window.toggleSave = function(h) {
       const s = ensureState(h);
@@ -1642,7 +1778,11 @@
       showToast('הנתונים רועננו');
     });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') { closeDetails(); backupModal.classList.remove('open'); }
+      if (e.key === 'Escape') {
+        const modalOpen = document.querySelector('.modal-backdrop.open');
+        closeDetails(); backupModal.classList.remove('open');
+        if (!modalOpen && selectMode) setSelectMode(false);
+      }
     });
 
     function getJobReferral(job) {

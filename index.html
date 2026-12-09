@@ -810,6 +810,8 @@
     .history-list li { padding: 4px 0; border-bottom: 1px solid var(--border-subtle); }
     .history-list li span { color: var(--text-muted); display: inline-block; min-width: 44px; }
 
+    .filter-select.is-sorting { background: #EEF5FF; border-color: var(--ig-blue); color: var(--ig-blue); }
+
     /* Multi-select */
     .select-toggle-btn {
       border: 1px solid var(--border-light); background: var(--bg-surface); padding: 6px 12px; border-radius: var(--radius-sm);
@@ -969,13 +971,6 @@
           <input type="text" id="searchInput" placeholder="חיפוש חברה, תפקיד, מיקום, איש קשר או הערה...">
         </div>
 
-        <select id="referralFilter" class="filter-select">
-          <option value="all">כל סוגי הרפרל</option>
-          <option value="personal">איש קשר אישי</option>
-          <option value="dana">דנה (Elevation)</option>
-          <option value="direct">הגשה ישירה באתר</option>
-        </select>
-
         <select id="roleFilter" class="filter-select">
           <option value="all">כל התפקידים</option>
           <option value="fullstack">Fullstack</option>
@@ -983,6 +978,12 @@
           <option value="frontend">Frontend</option>
           <option value="ai">AI / ML / Data</option>
           <option value="student">סטודנט / מתמחה</option>
+        </select>
+
+        <select id="dateSort" class="filter-select" title="מיון לפי תאריך מציאת המשרה">
+          <option value="off">מיון לפי תאריך: כבוי</option>
+          <option value="desc">תאריך: מהחדש לישן</option>
+          <option value="asc">תאריך: מהישן לחדש</option>
         </select>
 
         <div class="view-toggle" role="group" aria-label="תצוגה">
@@ -1157,8 +1158,8 @@
 
     const jobsGrid = document.getElementById('jobsGrid');
     const searchInput = document.getElementById('searchInput');
-    const referralFilter = document.getElementById('referralFilter');
     const roleFilter = document.getElementById('roleFilter');
+    const dateSort = document.getElementById('dateSort');
     const toast = document.getElementById('toast');
     const refreshBtn = document.getElementById('refreshBtn');
 
@@ -1286,7 +1287,6 @@
 
     function filteredJobs() {
       const q = searchInput.value.trim().toLowerCase();
-      const refFilter = referralFilter.value;
       const role = roleFilter.value;
 
       return allJobs.filter(job => {
@@ -1295,15 +1295,6 @@
 
         const fullText = `${job.company} ${job.title} ${job.referral_contact || ''} ${job.location || ''} ${job.experience || ''} ${s.contacts || ''} ${s.notes || ''}`.toLowerCase();
         if (q && !fullText.includes(q)) return false;
-
-        if (refFilter !== 'all') {
-          const refInfo = getJobReferral(job);
-          const type = refInfo.type.toLowerCase();
-          const contact = refInfo.contact.toLowerCase();
-          if (refFilter === 'personal' && !type.includes('אישי') && !contact.includes('אישי')) return false;
-          if (refFilter === 'dana' && !contact.includes('דנה') && !type.includes('דנה')) return false;
-          if (refFilter === 'direct' && !type.includes('ישיר')) return false;
-        }
 
         if (role !== 'all') {
           const title = job.title.toLowerCase();
@@ -1315,6 +1306,15 @@
         }
         return true;
       });
+    }
+
+    // ---- Date sort ----------------------------------------------------------
+    function sortByDate(jobs) {
+      const dir = dateSort.value;
+      dateSort.classList.toggle('is-sorting', dir !== 'off');
+      if (dir === 'off') return jobs;
+      const t = job => { const d = new Date(job.discovered_at); return isNaN(d) ? 0 : d.getTime(); };
+      return jobs.slice().sort((a, b) => dir === 'asc' ? t(a) - t(b) : t(b) - t(a));
     }
 
     function statusSelect(h, s, extraClass) {
@@ -1329,7 +1329,7 @@
     }
 
     function renderJobs() {
-      const filtered = filteredJobs();
+      const filtered = sortByDate(filteredJobs());
       document.querySelectorAll('.view-btn').forEach(b => b.classList.toggle('active', b.dataset.view === currentView));
 
       // Selection only covers jobs on screen, so a bulk move never touches something hidden by a filter or tab.
@@ -1771,8 +1771,8 @@
     }));
 
     searchInput.addEventListener('input', renderJobs);
-    referralFilter.addEventListener('change', renderJobs);
     roleFilter.addEventListener('change', renderJobs);
+    dateSort.addEventListener('change', renderJobs);
     refreshBtn.addEventListener('click', () => {
       fetchJobs();
       showToast('הנתונים רועננו');

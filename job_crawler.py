@@ -25,7 +25,7 @@ import time
 import hashlib
 import threading
 from datetime import datetime
-from urllib.parse import urljoin, urlparse, parse_qs
+from urllib.parse import urljoin, urlparse, parse_qs, unquote
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from dotenv import load_dotenv
@@ -991,6 +991,69 @@ def extract_candidates_from_soup(soup, base_url, company_info):
     return found_candidates
 
 
+MALAM_CAREER_HOST = "career.malamteam.com"
+MALAM_CAREER_LIST_PATH = "/רשימת-משרות/"
+MALAM_CAREER_ERROR = "Malam career portal: "
+
+
+def is_malam_career_list(url):
+    parsed = urlparse(url)
+    return (
+        parsed.scheme == "https"
+        and parsed.netloc == MALAM_CAREER_HOST
+        and unquote(parsed.path).rstrip("/") + "/" == MALAM_CAREER_LIST_PATH
+        and not parsed.query
+    )
+
+
+def scrape_malam_career_list(company_info, url):
+    # The hiring portal uses the same CTA on every card; its own heading is the title.
+    try:
+        response = requests.get(url, headers=HEADERS, timeout=18)
+    except requests.exceptions.RequestException as exc:
+        return False, [], f"{MALAM_CAREER_ERROR}{type(exc).__name__}"
+    if response.status_code != 200:
+        return False, [], f"{MALAM_CAREER_ERROR}HTTP {response.status_code}"
+    if not is_malam_career_list(response.url):
+        return False, [], f"{MALAM_CAREER_ERROR}unexpected listing redirect"
+
+    soup = BeautifulSoup(response.text, "html.parser")
+    cards = soup.select(".jobs-list-wrap .job-item-container")
+    if not cards or soup.select_one('[rel~="next"], .jobs-list-wrap .pagination'):
+        return False, [], f"{MALAM_CAREER_ERROR}no complete listing found"
+
+    candidates = []
+    seen_ids = set()
+    for card in cards:
+        headings = card.select("h2, h3")
+        links = card.select("a.readmore[href]")
+        if len(headings) != 1 or len(links) != 1:
+            return False, [], f"{MALAM_CAREER_ERROR}incomplete listing card"
+        title = headings[0].get_text(separator=" ", strip=True)
+        detail = urlparse(urljoin(response.url, links[0]["href"]))
+        match = re.fullmatch(r"jid=([0-9]+)", detail.query)
+        if (
+            not title or not match or detail.scheme != "https"
+            or detail.netloc != MALAM_CAREER_HOST
+            or unquote(detail.path).rstrip("/") != "/עמוד-משרה"
+            or f"job-code-{match[1]}" not in card.get("class", [])
+            or match[1] in seen_ids
+        ):
+            return False, [], f"{MALAM_CAREER_ERROR}incomplete or duplicate requisition"
+        seen_ids.add(match[1])
+        job_url = urljoin(response.url, links[0]["href"]).split("#", 1)[0]
+        if is_title_candidate(title, job_url):
+            candidates.append({
+                "company": company_info["name"],
+                "title": title,
+                "url": job_url,
+                "context_snippet": card.get_text(separator=" ", strip=True)[:300],
+                "referral_contact": company_info.get("referral_contact", "הגשה ישירה באתר (ללא רפרל)"),
+                "referral_type": company_info.get("referral_type", "הגשה ישירה"),
+            })
+    return True, candidates, f"Malam career portal: {len(seen_ids)} requisitions read"
+
+
 def scrape_single_company(company_info):
     name = company_info["name"]
     url = (
@@ -1003,6 +1066,10 @@ def scrape_single_company(company_info):
         return name, False, [], "Missing career URL", company_info
     if "linkedin.com/in/" in url or "linkedin.com/company/" in url:
         return name, False, [], "LinkedIn profile/company page (direct outreach recommended)", company_info
+
+    if name == "Malam Team" and is_malam_career_list(url):
+        success, candidates, reason = scrape_malam_career_list(company_info, url)
+        return name, success, candidates, reason, company_info
 
     # Try direct ATS JSON API first (Greenhouse, Lever, Ashby)
     ats_handled, ats_candidates = try_ats_api_scrape(company_info, url)
@@ -1038,7 +1105,8 @@ def scrape_spa_with_playwright(failed_list, companies_by_name):
 
     retryable = [
         f for f in failed_list
-        if "SPA" in f.get("reason", "") or "403" in f.get("reason", "")
+        if not f.get("reason", "").startswith(MALAM_CAREER_ERROR)
+        and ("SPA" in f.get("reason", "") or "403" in f.get("reason", ""))
     ]
     non_retryable = [f for f in failed_list if f not in retryable]
 

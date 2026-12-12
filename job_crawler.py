@@ -417,7 +417,7 @@ def is_ats_location_in_target(loc):
     return re.fullmatch(r"(remote|unspecified|hybrid|anywhere|global)", loc, re.IGNORECASE) is not None
 
 
-def try_ats_api_scrape(company_info, url):
+def try_ats_api_scrape(company_info, url, coverage=None):
     """
     Detects Greenhouse, Lever, or Ashby URLs and queries their official public JSON APIs directly.
     Returns (handled: bool, candidates: list)
@@ -536,7 +536,7 @@ def try_ats_api_scrape(company_info, url):
 
     # 5. Workday (<tenant>.wdN.myworkdayjobs.com/<site>) - filtered to the target country server-side
     if "myworkdayjobs.com" in host and path_parts:
-        handled, candidates = scrape_workday_board(company_info, parsed.scheme, host, path_parts)
+        handled, candidates = scrape_workday_board(company_info, parsed.scheme, host, path_parts, coverage)
         if handled:
             return True, candidates
 
@@ -834,12 +834,12 @@ def workday_request(method, url, **kwargs):
     return r
 
 
-def scrape_workday_board(company_info, scheme, host, path_parts):
+def scrape_workday_board(company_info, scheme, host, path_parts, coverage=None):
     with WORKDAY_LOCK:
-        return _scrape_workday_board(company_info, scheme, host, path_parts)
+        return _scrape_workday_board(company_info, scheme, host, path_parts, coverage)
 
 
-def _scrape_workday_board(company_info, scheme, host, path_parts):
+def _scrape_workday_board(company_info, scheme, host, path_parts, coverage=None):
     """
     Uses Workday's public CXS JSON API. Applies the country location facet so only target-country
     jobs are listed, then fetches each title-matching job's description.
@@ -883,6 +883,7 @@ def _scrape_workday_board(company_info, scheme, host, path_parts):
             return False, []
 
         postings, offset, total = [], 0, None
+        incomplete_reason = None
         while total is None or offset < min(total, 1000):
             try:
                 page = list_jobs(offset, facets)
@@ -890,14 +891,20 @@ def _scrape_workday_board(company_info, scheme, host, path_parts):
                 if not postings:
                     raise
                 # Rate-limited mid-list: keep the pages already collected instead of losing the whole company.
+                status = getattr(getattr(e, "response", None), "status_code", None)
+                incomplete_reason = f"HTTP {status}" if isinstance(status, int) else type(e).__name__
                 print(f"    [!] Workday {company_info['name']}: listing stopped at {offset}/{total} ({e}); keeping partial list")
                 break
             total = page.get("total", 0) if total is None else total
             batch = page.get("jobPostings", [])
             if not batch:
+                if offset < total:
+                    incomplete_reason = "Listing returned an empty page"
                 break
             postings.extend(batch)
             offset += len(batch)
+        if total is not None and offset < total and coverage is not None:
+            coverage.update(fetched=offset, total=total, reason=incomplete_reason or "Listing page limit reached")
     except Exception:
         return False, []
 
@@ -1005,9 +1012,10 @@ def scrape_single_company(company_info):
         return name, False, [], "LinkedIn profile/company page (direct outreach recommended)", company_info
 
     # Try direct ATS JSON API first (Greenhouse, Lever, Ashby)
-    ats_handled, ats_candidates = try_ats_api_scrape(company_info, url)
+    coverage = {}
+    ats_handled, ats_candidates = try_ats_api_scrape(company_info, url, coverage)
     if ats_handled:
-        return name, True, ats_candidates, "ATS API scrape successful", company_info
+        return name, True, ats_candidates, coverage or "ATS API scrape successful", company_info
 
     try:
         resp = requests.get(url, headers=HEADERS, timeout=8)
@@ -1314,7 +1322,7 @@ def batch_verify_jobs_with_ai(jobs_batch):
 
 # --- Excel Generation ---
 
-def export_to_excel(confirmed_jobs, unreached_companies, filepath):
+def export_to_excel(confirmed_jobs, unreached_companies, filepath, partial_companies=()):
     wb = openpyxl.Workbook()
     ws1 = wb.active
     ws1.title = "New Jobs with Referrals"
@@ -1353,6 +1361,12 @@ def export_to_excel(confirmed_jobs, unreached_companies, filepath):
                 uc.get("reason", "Requires manual check")
             ])
 
+    if partial_companies:
+        ws = wb.create_sheet(title="כיסוי חלקי")
+        ws.append(["שם החברה", "קישור", "מודעות שנסרקו", "מודעות שדווחו", "סיבה"])
+        for company in partial_companies:
+            ws.append([company["name"], company["link"], company["fetched"], company["total"], company["reason"]])
+
     for sheet in wb.worksheets:
         for col in sheet.columns:
             max_len = max(len(str(cell.value or '')) for cell in col)
@@ -1384,12 +1398,14 @@ def main():
         "scraped_companies": [],
         "confirmed_jobs": [],
         "failed_companies": [],
+        "partial_companies": [],
         "pending_candidates": []
     })
 
     scraped_set = set(checkpoint.get("scraped_companies", []))
     confirmed_new_jobs = checkpoint.get("confirmed_jobs", [])
     failed_companies = checkpoint.get("failed_companies", [])
+    partial_companies = checkpoint.get("partial_companies", [])
     direct_candidates = checkpoint.get("pending_candidates", [])
 
     if scraped_set:
@@ -1421,8 +1437,13 @@ def main():
                             "reason": reason
                         })
                     else:
-                        if jobs:
-                            direct_candidates.extend(jobs)
+                        if isinstance(reason, dict):
+                            partial_companies.append({
+                                "name": c_name,
+                                "link": c_info.get("official_scrape_url") or c_info.get("career_url") or c_info.get("link", ""),
+                                **reason,
+                            })
+                        direct_candidates.extend(jobs)
 
                     scraped_set.add(c["name"])
 
@@ -1438,6 +1459,7 @@ def main():
                 if completed_count % 30 == 0 or completed_count == len(remaining_companies):
                     checkpoint["scraped_companies"] = list(scraped_set)
                     checkpoint["failed_companies"] = failed_companies
+                    checkpoint["partial_companies"] = partial_companies
                     checkpoint["pending_candidates"] = direct_candidates
                     save_json(CHECKPOINT_FILE, checkpoint)
                     print(f"  -> Progress: {completed_count}/{len(remaining_companies)} companies scraped ({len(direct_candidates)} candidates found)...")
@@ -1450,9 +1472,10 @@ def main():
             checkpoint["pending_candidates"] = direct_candidates
             save_json(CHECKPOINT_FILE, checkpoint)
 
-        export_to_excel(confirmed_new_jobs, failed_companies, OUTPUT_EXCEL)
+        export_to_excel(confirmed_new_jobs, failed_companies, OUTPUT_EXCEL, partial_companies)
 
-    print(f"\n[Stage 1 Summary] Successful: {len(companies) - len(failed_companies)} | Un-scraped/LinkedIn: {len(failed_companies)}")
+    complete_count = len(companies) - len(failed_companies) - len(partial_companies)
+    print(f"\n[Stage 1 Summary] Successful: {complete_count} | Partial: {len(partial_companies)} | Un-scraped/LinkedIn: {len(failed_companies)}")
     print(f"[*] Total candidate links collected: {len(direct_candidates)}")
 
     unique_candidates = []
@@ -1541,12 +1564,12 @@ def main():
                 save_json(CHECKPOINT_FILE, checkpoint)
                 save_json(SEEN_JOBS_FILE, seen_jobs)
                 save_rejected_jobs(USER_CONFIG, rejected_jobs)
-                export_to_excel(confirmed_new_jobs, failed_companies, OUTPUT_EXCEL)
+                export_to_excel(confirmed_new_jobs, failed_companies, OUTPUT_EXCEL, partial_companies)
 
     # --- STAGE 4: Finalization ---
     save_json(SEEN_JOBS_FILE, seen_jobs)
     save_rejected_jobs(USER_CONFIG, rejected_jobs)
-    export_to_excel(confirmed_new_jobs, failed_companies, OUTPUT_EXCEL)
+    export_to_excel(confirmed_new_jobs, failed_companies, OUTPUT_EXCEL, partial_companies)
 
     if os.path.exists(CHECKPOINT_FILE):
         os.remove(CHECKPOINT_FILE)

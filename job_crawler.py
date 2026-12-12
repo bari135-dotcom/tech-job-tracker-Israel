@@ -991,6 +991,65 @@ def extract_candidates_from_soup(soup, base_url, company_info):
     return found_candidates
 
 
+def scrape_eladsoft_jobs(company_info, index_url):
+    """Traverse Elad's public listing and fail visibly if a page is incomplete."""
+    listings = {}
+    page = 1
+    try:
+        while True:
+            url = index_url if page == 1 else f"{index_url}?pg={page}"
+            response = requests.get(url, headers=HEADERS, timeout=15)
+            if response.status_code != 200:
+                raise ValueError(f"HTTP {response.status_code}")
+            if urlparse(response.url) != urlparse(url):
+                raise ValueError("unexpected page redirect")
+            soup = BeautifulSoup(response.text, "html.parser")
+            count_heading = soup.find("h2", class_="jobs-count")
+            count = re.search(r"([0-9,]+)\s+משרות", count_heading.get_text(" ", strip=True)) if count_heading else None
+            if not count:
+                raise ValueError("missing listing count")
+            total = int(count.group(1).replace(",", ""))
+            cards = soup.find_all("article", class_="job-card")
+            if page == 1:
+                expected = total
+                page_size = len(cards)
+                if expected and not page_size:
+                    raise ValueError("listing reports jobs but provides no cards")
+                page_count = (expected + page_size - 1) // page_size if page_size else 1
+                if page_count > 50:
+                    raise ValueError(f"page count exceeds limit ({page_count})")
+            if total != expected or len(cards) != min(page_size, expected - len(listings)):
+                raise ValueError("listing count or page size changed")
+            if page_count > 1:
+                marker = soup.find("a", class_="page-btn", attrs={"aria-current": "page"})
+                if not marker or marker.get_text(" ", strip=True) != str(page):
+                    raise ValueError("requested page not confirmed")
+            for card in cards:
+                heading = card.find("h3", class_="job-title")
+                anchor = heading.find("a", href=True) if heading else None
+                url = urljoin(index_url, anchor["href"]) if anchor else ""
+                title = anchor.get_text(" ", strip=True) if anchor else ""
+                if not title or not re.fullmatch(r"https://careers\.eladsoft\.com/jobs/[0-9]+/", url):
+                    raise ValueError("malformed job card")
+                if url in listings:
+                    raise ValueError("repeated requisition across listing cards")
+                listings[url] = title
+            if page == page_count:
+                break
+            page += 1
+        if len(listings) != expected:
+            raise ValueError(f"collected {len(listings)} of {expected} listings")
+    except (ValueError, requests.exceptions.RequestException) as exc:
+        return company_info["name"], False, [], f"Elad listings (page {page}): {exc}", company_info
+
+    jobs = [
+        _ats_candidate(company_info, title, url, "Unspecified", "")
+        for url, title in listings.items()
+        if is_title_candidate(title, url)
+    ]
+    return company_info["name"], True, jobs, f"Elad listings: {len(listings)} verified", company_info
+
+
 def scrape_single_company(company_info):
     name = company_info["name"]
     url = (
@@ -1003,6 +1062,9 @@ def scrape_single_company(company_info):
         return name, False, [], "Missing career URL", company_info
     if "linkedin.com/in/" in url or "linkedin.com/company/" in url:
         return name, False, [], "LinkedIn profile/company page (direct outreach recommended)", company_info
+
+    if url == "https://careers.eladsoft.com/jobs/":
+        return scrape_eladsoft_jobs(company_info, url)
 
     # Try direct ATS JSON API first (Greenhouse, Lever, Ashby)
     ats_handled, ats_candidates = try_ats_api_scrape(company_info, url)
@@ -1038,7 +1100,8 @@ def scrape_spa_with_playwright(failed_list, companies_by_name):
 
     retryable = [
         f for f in failed_list
-        if "SPA" in f.get("reason", "") or "403" in f.get("reason", "")
+        if not f.get("reason", "").startswith("Elad listings (")
+        and ("SPA" in f.get("reason", "") or "403" in f.get("reason", ""))
     ]
     non_retryable = [f for f in failed_list if f not in retryable]
 

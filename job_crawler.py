@@ -991,6 +991,35 @@ def extract_candidates_from_soup(soup, base_url, company_info):
     return found_candidates
 
 
+def extract_speedata_listing(soup, index_url, company_info):
+    """Read link, title and location together from Speedata's Wix job cards."""
+    cards = [
+        item for item in soup.find_all(class_="wixui-repeater__item")
+        if not item.find_parent(class_="wixui-repeater__item")
+    ]
+    if not cards:
+        raise ValueError("no job cards found")
+    jobs, seen_urls = [], set()
+    for card in cards:
+        anchors = card.find_all("a", href=True)
+        fields = card.find_all("p", class_="wixui-rich-text__text")
+        if len(anchors) != 1 or len(fields) != 2:
+            raise ValueError("unexpected job card fields")
+        title, location = (field.get_text(" ", strip=True) for field in fields)
+        job_url = urljoin(index_url, anchors[0]["href"])
+        target = urlparse(job_url)
+        if (not title or not location or target.scheme != "https"
+                or target.netloc != "www.speedata.io"
+                or not re.fullmatch(r"/careers/[^/]+/?", target.path)
+                or target.params or target.query or target.fragment
+                or job_url in seen_urls):
+            raise ValueError("invalid or repeated job card link")
+        seen_urls.add(job_url)
+        if is_title_candidate(title, job_url) and is_ats_location_in_target(location):
+            jobs.append(_ats_candidate(company_info, title, job_url, location, ""))
+    return jobs
+
+
 def scrape_single_company(company_info):
     name = company_info["name"]
     url = (
@@ -1019,6 +1048,12 @@ def scrape_single_company(company_info):
             return name, False, [], "Cloudflare bot challenge detected", company_info
 
         soup = BeautifulSoup(resp.text, "html.parser")
+        if url == "https://www.speedata.io/careers-1":
+            try:
+                jobs = extract_speedata_listing(soup, url, company_info)
+            except ValueError as exc:
+                return name, False, [], f"Speedata listing incomplete: {exc}", company_info
+            return name, True, jobs, "Speedata listing checked", company_info
         found_candidates = extract_candidates_from_soup(soup, url, company_info)
 
         body_len = len(soup.get_text(strip=True))

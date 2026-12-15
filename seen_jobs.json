@@ -3428,5 +3428,55 @@
     "url": "https://jobs.ashbyhq.com/honeybook/63d5decc-6ba8-414b-8bc7-db5adbfc09e9",
     "experience": "4+ years of experience",
     "discovered_at": "2026-12-12T21:26:09.255371"
+  },
+  {
+    "company": "Aman Group",
+    "title": "מהנדס/ת AI (FDE)",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Israel",
+    "url": "https://www.aman.co.il/careers/ai/%d7%9e%d7%94%d7%a0%d7%93%d7%a1-%d7%aa-ai-fde/",
+    "experience": "At least 4 years of software development or technical roles experience",
+    "discovered_at": "2026-12-15T00:08:16.200400"
+  },
+  {
+    "company": "Mobileye",
+    "title": "Deep Learning Algorithm Developer - Ground Truth",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Jerusalem, Israel",
+    "url": "https://jobs.eu.lever.co/mobileye/9b31145e-cb92-4a5d-90e5-a31b40ea20bf",
+    "experience": "+3 years of experience required",
+    "discovered_at": "2026-12-15T00:08:17.705652"
+  },
+  {
+    "company": "upwind",
+    "title": "Backend Software Engineer Tel Aviv (Hybrid) ⋅ Full-time",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Tel Aviv",
+    "url": "https://www.upwind.io/careers/backend-software-engineer-ba-04a",
+    "experience": "3+ years of experience with Backend Engineering",
+    "discovered_at": "2026-12-15T00:08:19.142390"
+  },
+  {
+    "company": "upwind",
+    "title": "Research Software Engineer Tel Aviv ⋅ Full-time",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Tel Aviv",
+    "url": "https://www.upwind.io/careers/research-software-engineer-5c-d67",
+    "experience": "3+ years of experience in backend software engineering or software infrastructure development",
+    "discovered_at": "2026-12-15T00:08:20.563822"
+  },
+  {
+    "company": "upwind",
+    "title": "AI & Threats Engineering Tel Aviv ⋅ Full-time",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Tel Aviv",
+    "url": "https://www.upwind.io/careers/ai-threats-engineering-d8-674",
+    "experience": "At least 1 year of hands-on experience in cybersecurity",
+    "discovered_at": "2026-12-15T00:08:20.563838"
   }
 ]

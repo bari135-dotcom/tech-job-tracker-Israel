@@ -3478,5 +3478,75 @@
     "url": "https://www.upwind.io/careers/ai-threats-engineering-d8-674",
     "experience": "At least 1 year of hands-on experience in cybersecurity",
     "discovered_at": "2026-12-15T00:08:20.563838"
+  },
+  {
+    "company": "Logica-it",
+    "title": "מפתח/ת Java Backend בכיר/ה",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "ראשון לציון, IL",
+    "url": "https://logica-it.com/jobs/21003/",
+    "experience": "Senior Java Backend Developer role requiring practical backend experience (senior level without explicit minimum years requirement, fits 0-4 YOE criteria check)",
+    "discovered_at": "2026-12-16T16:47:05.371461"
+  },
+  {
+    "company": "Mobileye",
+    "title": "Data & ML Engineer",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Ramat Gan, Israel",
+    "url": "https://jobs.eu.lever.co/mobileye/1e12a744-eebb-45a4-b4e0-22555c82e0c2",
+    "experience": "2+ years of hands-on experience in software or data engineering",
+    "discovered_at": "2026-12-16T16:47:05.371482"
+  },
+  {
+    "company": "Mobileye",
+    "title": "Software Developer (Development Infrastructure) - Temporary Position",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Jerusalem",
+    "url": "https://jobs.eu.lever.co/mobileye/759d73fc-b558-427e-821a-6858137efee7",
+    "experience": "2+ years of hands-on software development",
+    "discovered_at": "2026-12-16T16:47:07.151142"
+  },
+  {
+    "company": "Mobileye",
+    "title": "Software Engineer - AI & Algorithm Validation",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Jerusalem",
+    "url": "https://jobs.eu.lever.co/mobileye/020c7ce6-e22e-4999-ad1d-5c4816334ddd",
+    "experience": "At least 2 years of hands-on experience in software development",
+    "discovered_at": "2026-12-16T16:47:07.151166"
+  },
+  {
+    "company": "nice",
+    "title": "Senior Software Engineer",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Raanana",
+    "url": "https://boards.eu.greenhouse.io/nice/jobs/5077701101?gh_jid=5077701101",
+    "experience": "Senior level with no explicit 5+ year minimum stated, matching 0-4 YOE criteria window or open.",
+    "discovered_at": "2026-12-16T16:47:07.151172"
+  },
+  {
+    "company": "Lendbuzz",
+    "title": "AI Productivity Engineer",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Tel Aviv",
+    "url": "https://jobs.lever.co/lendbuzz/b0647f81-fd2f-4678-b4eb-ede6adfc2c83",
+    "experience": "4+ years of professional software development",
+    "discovered_at": "2026-12-16T16:47:07.151178"
+  },
+  {
+    "company": "intel",
+    "title": "AI GPU Kernel & Performance Engineer",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Petah Tikva, Israel",
+    "url": "https://intel.wd1.myworkdayjobs.com/en-US/External/job/Israel-Petah-Tikva/AI-Algorithms---GPU-Performance-Engineer_JR0289412?shared_id=NTA3OGJmNzQtNjNiOS00MWYyLWJlNDItYjdhMDAyM2I2OWVh&locations=1e4a4eb3adf101aaeda8a474bf818ecd&locations=1e4a4eb3adf101f41cd29774bf8184cd&locations=1e4a4eb3adf101cb242c9e74bf8189cd&locations=1e4a4eb3adf1013563ba9174bf817fcd&jobFamilyGroup=ace7a3d23b7e01a0544279031a0ec85c",
+    "experience": "3+ years of relevant experience in high-performance computing, AI, algorithms, or performance optimization.",
+    "discovered_at": "2026-12-16T16:47:08.654109"
   }
 ]

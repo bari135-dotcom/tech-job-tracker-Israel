@@ -3578,5 +3578,55 @@
     "url": "https://careers.qualcomm.com/careers/job/446719433144",
     "experience": "At least 4 years of proven experience (Minimum <= 4), allowing 2+ or 1+ years based on degree qualifications.",
     "discovered_at": "2026-12-17T12:23:43.165449"
+  },
+  {
+    "company": "Aman Group",
+    "title": "מפתח/ת Fullstack",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "מודיעין עילית / ירושלים",
+    "url": "https://www.aman.co.il/careers/%d7%a4%d7%99%d7%aa%d7%95%d7%97-%d7%aa%d7%95%d7%9b%d7%a0%d7%94/%d7%9e%d7%a4%d7%aa%d7%97-%d7%aa-fullstack/",
+    "experience": "מעל שנתיים ניסיון בפיתוח תוכנה (2+ years)",
+    "discovered_at": "2026-12-17T19:10:01.237990"
+  },
+  {
+    "company": "Earnix",
+    "title": "AI Builder - Agents & Gateway Ramat Gan, Israel",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Ramat Gan",
+    "url": "https://earnix.com/career/21.77f/ai-builder-agents-and-gateway/",
+    "experience": "3+ years building production integrations",
+    "discovered_at": "2026-12-17T19:10:01.238012"
+  },
+  {
+    "company": "Israel Discount Bank",
+    "title": "Data Analyst",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Rishon LeTsiyon",
+    "url": "https://www.comeet.com/jobs/dbank/F8.004/data-analyst/21.775",
+    "experience": "Entry-level / relevant analytics experience",
+    "discovered_at": "2026-12-17T19:10:01.238021"
+  },
+  {
+    "company": "Qualcomm Israel",
+    "title": "Junior Image Processing Engineer, Algorithms and Architecture",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Haifa, Israel",
+    "url": "https://careers.qualcomm.com/careers/job/446722241561",
+    "experience": "Requires 1-2+ years of experience or BSc/MSc/PhD.",
+    "discovered_at": "2026-12-17T19:10:04.158766"
+  },
+  {
+    "company": "Nvidia",
+    "title": "System Software Engineer JR2032140 Israel, Yokneam",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Yokne'am Illit",
+    "url": "https://jobs.nvidia.com/careers/job/893399372662",
+    "experience": "No explicit minimum years required stated",
+    "discovered_at": "2026-12-17T19:10:05.643330"
   }
 ]
